@@ -168,3 +168,20 @@ Daily streaks, notification scheduling, IAP state machines, ad pacing, telemetry
 | [remote-config-and-feature-flags](live-ops-and-retention/remote-config-and-feature-flags/README.md) | Safe defaults overlay, range clamping, SemVer gating, kill-switches and atomic rollback |
 
 Full area index: [live-ops-and-retention](live-ops-and-retention/README.md)
+
+## Rendering effects 2
+
+Stylized toon outlines, dissolve burn edges, water shading, decals, trails, CPU particles, sky/fog and SSAO.
+
+| Skill | What you get |
+|---|---|
+| [decals-and-projected-blobs](rendering-effects-2/decals-and-projected-blobs/README.md) | OBB decal projection with normal-angle wall cutoff and height-faded grounded blob shadows |
+| [dissolve-and-edge-glow](rendering-effects-2/dissolve-and-edge-glow/README.md) | 2D/3D fBm noise alpha-clip dissolve, remapped threshold, charred rim and HDR ACES burn edge |
+| [particle-system-cpu](rendering-effects-2/particle-system-cpu/README.md) | Fixed-capacity O(1) swap-remove CPU particle pool, 3 emitters, lifetime curves and sub-emitters |
+| [sky-and-fog](rendering-effects-2/sky-and-fog/README.md) | Analytic Rayleigh/Mie sky dome and linear/exp/height fog with aerial-perspective horizon match |
+| [ssao-lite](rendering-effects-2/ssao-lite/README.md) | Hemisphere SSAO kernel, 4x4 noise rotation, range-check halo removal and 5x5 bilateral blur |
+| [toon-outline-and-rim](rendering-effects-2/toon-outline-and-rim/README.md) | Quantized cel bands, Fresnel rim, distance-scaled inverted hull and depth/normal Sobel outlines |
+| [trails-and-ribbons](rendering-effects-2/trails-and-ribbons/README.md) | Ring-buffered billboarded trail strips, arc-length UVs, width taper and clamped hairpin miters |
+| [water-surface](rendering-effects-2/water-surface/README.md) | Multi-wave Gerstner/sine normals, Beer-Lambert depth absorption, Schlick Fresnel and shore foam |
+
+Full area index: [rendering-effects-2](rendering-effects-2/README.md)
