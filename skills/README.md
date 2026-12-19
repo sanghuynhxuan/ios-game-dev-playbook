@@ -213,3 +213,16 @@ Status effects, stackable inventory, hyperbolic damage/EHP, crafting DAGs, RLE r
 | [status-effects-and-buff-stacking](gameplay-systems/status-effects-and-buff-stacking/README.md) | Buff/debuff stacking modes, ordered stat modifiers, dt-safe DoT ticks, immunity and cleanse |
 
 Full area index: [gameplay-systems](gameplay-systems/README.md)
+
+## iOS Metal and audio
+
+Apple Silicon triple-buffered command rings, TBDR tile budgets, adaptive music stems and 3D spatial audio.
+
+| Skill | What you get |
+|---|---|
+| [adaptive-music-and-stingers](ios-metal-and-audio/adaptive-music-and-stingers/README.md) | BPM beat/bar clock, quantized state switches, equal-power crossfades and intensity stems |
+| [apple-tbdr-tile-budget-planner](ios-metal-and-audio/apple-tbdr-tile-budget-planner/README.md) | On-chip 32 KB/64 KB tile-memory estimator, `.memoryless` wins and 60/120 Hz DRAM bandwidth |
+| [metal-command-ring-and-sync](ios-metal-and-audio/metal-command-ring-and-sync/README.md) | Triple-buffered frame slices, 256-byte alignment, linear bump allocator and race guard |
+| [spatial-audio-3d-panning](ios-metal-and-audio/spatial-audio-3d-panning/README.md) | 3D distance rolloff, constant-power stereo pan, sound cones, clamped Doppler and voice culling |
+
+Full area index: [ios-metal-and-audio](ios-metal-and-audio/README.md)
