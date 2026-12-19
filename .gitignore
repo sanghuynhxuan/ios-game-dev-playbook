@@ -1,0 +1,5 @@
+.DS_Store
+out/
+*.p8
+*.pem
+.env
