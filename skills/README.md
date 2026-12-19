@@ -95,3 +95,20 @@ Saves, loot, economy, generators, rules engines, synthesized sound, haptics.
 | [wave-function-collapse-lite](systems-procedural-audio/wave-function-collapse-lite/README.md) | A small constraint solver in the spirit of wave function collapse: every cell of a grid starts with all tiles... |
 
 Full area index: [systems-procedural-audio](systems-procedural-audio/README.md)
+
+## Physics and 3D camera
+
+Rigid-body impulses, springs, 3D character movement, orbit cameras, picking, ballistics, vehicles and ragdolls.
+
+| Skill | What you get |
+|---|---|
+| [camera-3d-follow-orbit](physics-camera-3d/camera-3d-follow-orbit/README.md) | Spherical orbit camera with instant spring-arm pull-in, half-life pop-out and look-ahead |
+| [character-controller-3d](physics-camera-3d/character-controller-3d/README.md) | 3D capsule collide-and-slide with slope limits, stair auto-step, headroom check and ground snap |
+| [joints-and-springs](physics-camera-3d/joints-and-springs/README.md) | Damped Hooke springs, XPBD distance chains, angle limits and sub-stepped high-stiffness stability |
+| [projectile-ballistics](physics-camera-3d/projectile-ballistics/README.md) | Low and high ballistic arc solver, moving-target lead intercept and quadratic air-drag model |
+| [ragdoll-lite](physics-camera-3d/ragdoll-lite/README.md) | Verlet stick-figure ragdoll with iterative distance/bend constraints and floor friction settling |
+| [raycast-and-picking](physics-camera-3d/raycast-and-picking/README.md) | Screen-to-world unproject (Metal [0, 1] NDC) and sphere, AABB, plane and Moller-Trumbore picking |
+| [rigid-body-2d-impulses](physics-camera-3d/rigid-body-2d-impulses/README.md) | 2D circle and AABB impulses, restitution threshold, Coulomb friction and slop-stabilized stacking |
+| [vehicle-arcade-physics](physics-camera-3d/vehicle-arcade-physics/README.md) | Arcade kart acceleration, speed-scaled steering, drift slip, boost charge and traction assist |
+
+Full area index: [physics-camera-3d](physics-camera-3d/README.md)
