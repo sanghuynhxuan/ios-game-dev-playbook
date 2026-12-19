@@ -131,3 +131,23 @@ Touch controls, aim assist, adaptive layouts, UI stacks, FTUE flows, accessibili
 | [virtual-joystick-and-gestures](input-ui-onboarding/virtual-joystick-and-gestures/README.md) | Floating/fixed thumbstick with radial dead zone, power curve and tap/hold/swipe recogniser |
 
 Full area index: [input-ui-onboarding](input-ui-onboarding/README.md)
+
+## Genre logic cores
+
+Small, playable, headless Swift logic cores with playtest bots for 11 common mobile game genres.
+
+| Skill | What you get |
+|---|---|
+| [endless-runner-spawner](genres/endless-runner-spawner/README.md) | 3-lane chunk pool, speed ramp, reachability invariant validator and lookahead bot |
+| [idle-game-offline-progress](genres/idle-game-offline-progress/README.md) | `BigNum` (>1e308), O(1) closed-form buyMax, diminishing offline cap and clock-tamper guard |
+| [merge-game-core](genres/merge-game-core/README.md) | Grid tier merging, chain combos, energy spawner, customer orders, deadlock check and bot |
+| [platformer-level-rules](genres/platformer-level-rules/README.md) | Tilemap, one-way ledges, spikes, checkpoints, coins, goal flag and autonomous clear bot |
+| [puzzle-sliding-and-sokoban](genres/puzzle-sliding-and-sokoban/README.md) | Sokoban rules, static corner dead-squares, optimal A* solver and reverse-pull generator |
+| [racing-ai-rubber-band](genres/racing-ai-rubber-band/README.md) | Bounded pace rails, neutral deadband and final-lap fairness taper across multi-lap sims |
+| [rhythm-timing-judgement](genres/rhythm-timing-judgement/README.md) | Tap/hold timing windows, trimmed-mean latency calibration, combo accuracy and grade |
+| [roguelike-run-loop](genres/roguelike-run-loop/README.md) | Branching floor map, composable relic hooks, synergy DPS checks and 100-seed bot runs |
+| [shooter-projectile-patterns](genres/shooter-projectile-patterns/README.md) | Zero-alloc bullet pool, 5 bullet-hell emitters and player dodge-corridor density check |
+| [tower-defense-core](genres/tower-defense-core/README.md) | BFS anti-blocking placement, 4 targeting policies, upgrade math and greedy defense bot |
+| [turn-based-tactics-grid](genres/turn-based-tactics-grid/README.md) | Terrain BFS movement, grid LOS, directional cover, flanking and tactical AI tile scoring |
+
+Full area index: [genres](genres/README.md)
