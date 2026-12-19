@@ -1,0 +1,97 @@
+# Skills library
+
+55 small, original skills. Each folder has a guide (what it is, how it works with numbers, pitfalls, tuning table), dependency-free code, a test program that prints `all checks PASS`, and rendered images or audio where the skill is visible.
+
+Run any Swift skill with `swiftc -O -swift-version 5 *.swift -o t && ./t` from its folder. Python render scripts need numpy and Pillow. Metal snippets are labelled when not compile-checked.
+
+
+## Movement and combat
+
+How things move, jump, hit and get hit, and how the camera follows.
+
+| Skill | What you get |
+|---|---|
+| [acceleration-and-friction](movement-combat/acceleration-and-friction/README.md) | A one-axis velocity model that turns an input value (-1 to 1) into smooth speed: how fast you ramp up, how... |
+| [camera-follow](movement-combat/camera-follow/README.md) | A 2D side-view camera built from five small ideas: a dead zone (the target can wander without moving the... |
+| [dash-and-dodge](movement-combat/dash-and-dodge/README.md) | A dash controller: a short burst of movement in a locked direction, with a window of invulnerability inside... |
+| [easing-library](movement-combat/easing-library/README.md) | Sixteen easing functions in one `enum`: each maps normalised time `t` (0 to 1) to progress |
+| [hitboxes-hurtboxes](movement-combat/hitboxes-hurtboxes/README.md) | The standard way to make melee attacks precise and readable: every move is a list of **frames** (startup... |
+| [invincibility-frames](movement-combat/invincibility-frames/README.md) | The small state around "I just got hit": a window where more hits are ignored (invincibility frames... |
+| [jump-physics](movement-combat/jump-physics/README.md) | A jump controller where designers type two numbers they can feel (apex height and time to apex) and gravity... |
+| [knockback-and-launch](movement-combat/knockback-and-launch/README.md) | The physics of "I hit you and you fly away": a launch speed that grows with the victim's damage and shrinks... |
+| [melee-combo-system](movement-combat/melee-combo-system/README.md) | A data-driven attack chain: each move has startup, active and recovery time and a cancel window in which the... |
+| [squash-and-stretch](movement-combat/squash-and-stretch/README.md) | A tiny spring that drives a sprite or mesh scale so things look soft and alive: stretched along the direction... |
+| [state-machines](movement-combat/state-machines/README.md) | A finite state machine (FSM) says a character is in exactly one state (idle, run, jump, hurt) and only a... |
+| [tunnelling-swept-collision](movement-combat/tunnelling-swept-collision/README.md) | "Tunnelling" is when a fast object moves farther in one frame than an obstacle is thick, so a collision test... |
+| [tween-and-timeline](movement-combat/tween-and-timeline/README.md) | A tween animates one number from `from` to `to` over a duration with an easing curve, optionally with a... |
+
+Full area index: [movement-combat](movement-combat/README.md)
+
+## AI and spatial structures
+
+Finding paths, deciding, seeing, and handling thousands of units cheaply.
+
+| Skill | What you get |
+|---|---|
+| [behavior-tree](ai-spatial/behavior-tree/README.md) | A behavior tree (BT) is a tree of small nodes that is ticked from the root every AI frame |
+| [chunk-streaming](ai-spatial/chunk-streaming/README.md) | Large worlds are cut into square chunks |
+| [flow-field](ai-spatial/flow-field/README.md) | A flow field is a grid where every cell stores the direction to walk toward a goal |
+| [formation-and-group-movement](ai-spatial/formation-and-group-movement/README.md) | A formation is a set of slots (offsets from a leader, rotated by the leader's heading) |
+| [object-pooling](ai-spatial/object-pooling/README.md) | An object pool pre-creates items once and hands them out and takes them back through a free list, so the hot... |
+| [pathfinding-astar](ai-spatial/pathfinding-astar/README.md) | A* finds the cheapest route between two grid cells by always expanding the cell with the lowest `f = g + h`... |
+| [perception-and-line-of-sight](ai-spatial/perception-and-line-of-sight/README.md) | Perception answers "can this enemy see (or remember) the player right now?" |
+| [quadtree](ai-spatial/quadtree/README.md) | A point quadtree: a square region that splits into four children when it holds too many points, so dense... |
+| [spatial-hash-grid](ai-spatial/spatial-hash-grid/README.md) | A uniform grid that buckets units by cell so "who is near me?" touches a handful of cells instead of every... |
+| [steering-behaviours](ai-spatial/steering-behaviours/README.md) | Steering behaviours are small functions that each return an acceleration: seek, flee, arrive, wander... |
+| [time-slicing-and-budgeting](ai-spatial/time-slicing-and-budgeting/README.md) | Time slicing spreads expensive work (pathfinding, AI thinking, mesh building, loading) across many frames so... |
+| [utility-ai](ai-spatial/utility-ai/README.md) | Utility AI scores every possible action from 0 to 1 using the current situation and picks the best one |
+| [wave-director](ai-spatial/wave-director/README.md) | A wave director builds each enemy wave from a budget of points: every enemy type has a cost, each wave gets a... |
+
+Full area index: [ai-spatial](ai-spatial/README.md)
+
+## Rendering maths and performance
+
+The maths and tricks behind what you see: rotations, culling, shadows, bloom, noise.
+
+| Skill | What you get |
+|---|---|
+| [frame-budget](rendering-math/frame-budget/README.md) | A frame budget is the time you may spend per frame: `1000 / fps` ms, so 16.67 ms at 60 fps, 8.33 ms at 120... |
+| [frustum-culling](rendering-math/frustum-culling/README.md) | The camera sees a truncated pyramid (the frustum) bounded by six planes: left, right, bottom, top, near, far |
+| [gpu-instancing-and-batching](rendering-math/gpu-instancing-and-batching/README.md) | Each draw call costs CPU time (validate state, encode, submit) |
+| [level-of-detail](rendering-math/level-of-detail/README.md) | Level of detail means drawing a cheaper version of an object when it is small on screen: fewer triangles... |
+| [overdraw-and-fillrate](rendering-math/overdraw-and-fillrate/README.md) | **Overdraw** is how many times a pixel is shaded per frame |
+| [post-processing-bloom](rendering-math/post-processing-bloom/README.md) | Bloom makes bright things glow: keep only the very bright pixels (bright pass), blur them, add the blur back... |
+| [procedural-noise](rendering-math/procedural-noise/README.md) | Noise is a smooth, repeatable pseudo random function of position |
+| [quaternions-and-gimbal-lock](rendering-math/quaternions-and-gimbal-lock/README.md) | A unit quaternion `q = (w, x, y, z)` stores a rotation as an axis `a` and an angle `theta`: `w =... |
+| [shadow-mapping-bias](rendering-math/shadow-mapping-bias/README.md) | A shadow map is a depth image rendered from the light |
+| [texture-atlas-packing](rendering-math/texture-atlas-packing/README.md) | A texture atlas is one big texture holding many small images (sprites, UI icons, tiles) |
+| [transform-hierarchy](rendering-math/transform-hierarchy/README.md) | A scene graph where every node stores a **local** transform (position, rotation, scale relative to its... |
+| [transparency-sorting](rendering-math/transparency-sorting/README.md) | An opaque pixel can be drawn in any order, the depth buffer sorts it out |
+| [uv-and-normals](rendering-math/uv-and-normals/README.md) | * **UVs** map a 3D surface onto a 2D texture: each vertex stores `(u, v)`. * **Tangent space** is a small... |
+| [z-fighting-and-depth-precision](rendering-math/z-fighting-and-depth-precision/README.md) | The depth buffer stores a number per pixel, and two surfaces whose stored numbers are equal (or swap... |
+
+Full area index: [rendering-math](rendering-math/README.md)
+
+## Systems, procedural content and audio
+
+Saves, loot, economy, generators, rules engines, synthesized sound, haptics.
+
+| Skill | What you get |
+|---|---|
+| [audio-mixer-and-ducking](systems-procedural-audio/audio-mixer-and-ducking/README.md) | The gain math behind a game mixer: decibel conversions, a bus tree (master, music, sfx, voice) where gains... |
+| [card-game-engine-core](systems-procedural-audio/card-game-engine-core/README.md) | The rules core of a two player card game with no UI: decks, zones (deck, hand, discard), an energy system, an... |
+| [cellular-automata-caves](systems-procedural-audio/cellular-automata-caves/README.md) | Organic cave maps from a cellular automaton: fill the grid with random rock, repeatedly replace each cell by... |
+| [dialogue-and-quest-state](systems-procedural-audio/dialogue-and-quest-state/README.md) | A branching dialogue graph where choices are gated by **flags** and set flags, quest status that is **derived... |
+| [difficulty-director](systems-procedural-audio/difficulty-director/README.md) | A dynamic difficulty system that watches how the player did in the last few encounters and nudges a single... |
+| [dungeon-generation-bsp](systems-procedural-audio/dungeon-generation-bsp/README.md) | Rooms and corridors by **binary space partitioning**: cut the map into leaves, put one room in each leaf... |
+| [economy-sinks-and-faucets](systems-procedural-audio/economy-sinks-and-faucets/README.md) | A small currency flow model: **faucets** create gold (quests, drops, login bonus), **sinks** destroy it... |
+| [haptics-design](systems-procedural-audio/haptics-design/README.md) | A design table that maps game events to haptic patterns, a user intensity setting, and a **rate limiter** so... |
+| [loot-tables-and-pity](systems-procedural-audio/loot-tables-and-pity/README.md) | Weighted loot tables with rarity tiers, plus two bad-luck protections: a **soft and hard pity** timer for the... |
+| [match3-board-resolver](systems-procedural-audio/match3-board-resolver/README.md) | The rules engine of a match-3 game, no UI: find runs of 3 or more, clear them, apply gravity, refill, repeat... |
+| [procedural-sfx-synth](systems-procedural-audio/procedural-sfx-synth/README.md) | Five retro game sound effects (jump, coin, hit, laser, explosion) made from math: oscillators, sweeps... |
+| [progression-curves](systems-procedural-audio/progression-curves/README.md) | XP and stat curves you can design from a **time target** instead of guessing constants: linear, polynomial... |
+| [save-system](systems-procedural-audio/save-system/README.md) | A small save-file layer for iOS games: a versioned schema, a chain of migration functions (v1 to v2 to v3)... |
+| [seeded-rng-and-determinism](systems-procedural-audio/seeded-rng-and-determinism/README.md) | A seedable random number generator (PCG32) with unbiased integer ranges, shuffle, and **forkable named... |
+| [wave-function-collapse-lite](systems-procedural-audio/wave-function-collapse-lite/README.md) | A small constraint solver in the spirit of wave function collapse: every cell of a grid starts with all tiles... |
+
+Full area index: [systems-procedural-audio](systems-procedural-audio/README.md)

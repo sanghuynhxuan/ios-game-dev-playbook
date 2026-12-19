@@ -12,6 +12,10 @@ It is written from games that actually went to the App Store, with measured numb
 |---|---|
 | ![](assets/img/racing-2.jpg) | ![](assets/img/garage.jpg) |
 
+## Skills library
+
+[**55 skills with guides, code, tests and renders**](skills/README.md): movement and combat, AI and spatial structures, rendering maths, systems, procedural content and audio.
+
 ## The phases
 
 | # | Page | What you get |
