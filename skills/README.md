@@ -151,3 +151,20 @@ Small, playable, headless Swift logic cores with playtest bots for 11 common mob
 | [turn-based-tactics-grid](genres/turn-based-tactics-grid/README.md) | Terrain BFS movement, grid LOS, directional cover, flanking and tactical AI tile scoring |
 
 Full area index: [genres](genres/README.md)
+
+## Live ops and retention
+
+Daily streaks, notification scheduling, IAP state machines, ad pacing, telemetry, A/B tests, remote config and watchdogs.
+
+| Skill | What you get |
+|---|---|
+| [ab-test-bucketing](live-ops-and-retention/ab-test-bucketing/README.md) | Stable 64-bit hash bucketing, zero-churn ramps, mutual-exclusion layers and chi-squared check |
+| [ad-pacing-rules](live-ops-and-retention/ad-pacing-rules/README.md) | FTUE grace, cooldowns, hourly/daily caps, never-after-loss rule and no-ads override |
+| [analytics-event-schema](live-ops-and-retention/analytics-event-schema/README.md) | Snake-case schema validator, PII redaction, deterministic sampling and bounded flush queue |
+| [crash-and-hang-watchdog-design](live-ops-and-retention/crash-and-hang-watchdog-design/README.md) | Fixed breadcrumb ring buffer, hitch/soft/fatal hang FSM and background pause suppression |
+| [daily-reward-and-streak](live-ops-and-retention/daily-reward-and-streak/README.md) | Calendar-day streak, streak-freeze tokens, cycle wrap and clock-rollback/timezone guards |
+| [iap-state-machine](live-ops-and-retention/iap-state-machine/README.md) | StoreKit-free purchase FSM, Ask-to-Buy pending, idempotent ledger, restore and refunds |
+| [notification-scheduling-logic](live-ops-and-retention/notification-scheduling-logic/README.md) | Quiet-hours midnight wrap shifting, daily/weekly caps, dedup and category opt-outs |
+| [remote-config-and-feature-flags](live-ops-and-retention/remote-config-and-feature-flags/README.md) | Safe defaults overlay, range clamping, SemVer gating, kill-switches and atomic rollback |
+
+Full area index: [live-ops-and-retention](live-ops-and-retention/README.md)
