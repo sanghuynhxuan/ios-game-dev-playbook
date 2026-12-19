@@ -1,6 +1,6 @@
 # Skills library
 
-55 small, original skills. Each folder has a guide (what it is, how it works with numbers, pitfalls, tuning table), dependency-free code, a test program that prints `all checks PASS`, and rendered images or audio where the skill is visible.
+120 small, original skills. Each folder has a guide (what it is, how it works with numbers, pitfalls, tuning table), dependency-free code, a test program that prints `all checks PASS`, and rendered images or audio where the skill is visible.
 
 Run any Swift skill with `swiftc -O -swift-version 5 *.swift -o t && ./t` from its folder. Python render scripts need numpy and Pillow. Metal snippets are labelled when not compile-checked.
 
@@ -237,3 +237,16 @@ Statistical Monte Carlo balance gating and offline App Store Connect metadata, A
 | [store-metadata-and-aso-lint](qa-tools-and-store/store-metadata-and-aso-lint/README.md) | Offline ASC locale char limits, ASO keyword waste, reject-word, screenshot and version linter |
 
 Full area index: [qa-tools-and-store](qa-tools-and-store/README.md)
+
+## Animation and rigging
+
+Skeletal skinning and clip crossfades, analytic 2-bone IK and FABRIK, locomotion blend trees and spring bones.
+
+| Skill | What you get |
+|---|---|
+| [animation-state-and-blend-tree](animation-and-rigging/animation-state-and-blend-tree/README.md) | 1D/2D locomotion blend trees, normalized phase sync, interrupt transitions and wrap-safe clip events |
+| [inverse-kinematics-2bone-fabrik](animation-and-rigging/inverse-kinematics-2bone-fabrik/README.md) | Analytic 2-bone IK with pole vector (knee/elbow bend) and pinned multi-joint FABRIK solver |
+| [secondary-motion-spring-bones](animation-and-rigging/secondary-motion-spring-bones/README.md) | Inertial Verlet/PBD hair and cape chains with stiffness, drag, wind and torso sphere collision |
+| [skeletal-skinning-and-blending](animation-and-rigging/skeletal-skinning-and-blending/README.md) | Joint bind/inverse-bind palette, 4-bone LBS deformation, shortest-arc slerp crossfade and Metal snippet |
+
+Full area index: [animation-and-rigging](animation-and-rigging/README.md)
