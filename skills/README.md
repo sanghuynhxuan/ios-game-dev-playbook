@@ -226,3 +226,14 @@ Apple Silicon triple-buffered command rings, TBDR tile budgets, adaptive music s
 | [spatial-audio-3d-panning](ios-metal-and-audio/spatial-audio-3d-panning/README.md) | 3D distance rolloff, constant-power stereo pan, sound cones, clamped Doppler and voice culling |
 
 Full area index: [ios-metal-and-audio](ios-metal-and-audio/README.md)
+
+## QA tools and store checks
+
+Statistical Monte Carlo balance gating and offline App Store Connect metadata, ASO and screenshot linting.
+
+| Skill | What you get |
+|---|---|
+| [balance-simulation-and-monte-carlo](qa-tools-and-store/balance-simulation-and-monte-carlo/README.md) | Seeded Monte Carlo runner, Wilson 95% CIs, p10/p50/p90/p99 percentiles and regression gate |
+| [store-metadata-and-aso-lint](qa-tools-and-store/store-metadata-and-aso-lint/README.md) | Offline ASC locale char limits, ASO keyword waste, reject-word, screenshot and version linter |
+
+Full area index: [qa-tools-and-store](qa-tools-and-store/README.md)
