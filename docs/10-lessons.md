@@ -40,3 +40,5 @@ See [04](04-visuals-lighting-effects.md), section 4.8 and 4.9, for the full list
 
 - Put what you did not verify in the report.
 - Keep a TODO per game: list first, tick as you go, add what you find missing.
+
+Back: [09. Balance and performance](09-balance-and-performance.md). Next: [11. Cookbook: materials and light](11-cookbook-materials-and-light.md)

@@ -26,6 +26,8 @@ It is written from games that actually went to the App Store, with measured numb
 | 8 | [Website](docs/08-website.md) | A site built from game data, with sound and motion |
 | 9 | [Balance, performance, final QA](docs/09-balance-and-performance.md) | The bot suite, real-device measurements, regression |
 | 10 | [Lessons log](docs/10-lessons.md) | Traps and numbers |
+| 11 | [Cookbook: materials, light, tone mapping](docs/11-cookbook-materials-and-light.md) | Rendered comparisons you can reproduce |
+| 12 | [Cookbook: gameplay feel](docs/12-cookbook-gameplay-feel.md) | Fixed step, coyote time, buffer, hit stop, shake, tested |
 
 ## Runnable samples
 
@@ -40,6 +42,8 @@ All code here is original. Each sample has a self-check you can run.
 | [sheet-cut](samples/sheet-cut) | `python3 cut_sheet.py x out --demo` | Cut sprite sheets by empty gaps (needs Pillow) |
 | [audio](samples/audio) | `python3 loudnorm_loop.py x out.wav --demo` | Find a loop, crossfade the seam, normalize to -18 LUFS (needs ffmpeg, numpy) |
 | [locale-check](samples/locale-check) | `python3 check_locales.py --demo` | Catches reordered placeholders that crash at launch |
+| [render-demos](samples/render-demos) | `python3 render.py out` | Renders the material, tone map, light falloff and layered-effect images used in the cookbook (numpy + Pillow) |
+| [gameplay-feel](samples/gameplay-feel) | `swiftc -O GameFeel.swift main.swift -o gf && ./gf` | Fixed step, coyote time, input buffer, hit stop, trauma shake, smoothing, with 12 checks |
 | [asc](samples/asc) | `python3 asc_client.py --selftest` | App Store Connect API token with only `openssl`, no keys in the repo |
 
 ## Principles that run through every page

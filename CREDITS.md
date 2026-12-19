@@ -13,3 +13,5 @@ Thanks to all of them. If you are an author and want a credit changed or removed
 ## Tools named in this guide
 
 Named only as examples of what we used. You are free to substitute anything. Check each tool's current terms before shipping generated assets commercially.
+
+The cookbook pages (11 and 12) cover topics that the kevintngo/game-dev-guide concept pages also cover (hit stop, coyote time, input buffering, screen shake, shadow and PBR basics) and the awesome-gamedev-agent-skills catalog lists as skill areas. The text, numbers, renders and code are written from scratch for this repo and verified by the included scripts.
