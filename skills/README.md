@@ -198,3 +198,18 @@ Lockstep determinism, client-side prediction, snapshot interpolation and GGPO-st
 | [snapshot-interpolation](netcode-lite/snapshot-interpolation/README.md) | Timestamped snapshot buffer, cubic Hermite and shortest-arc yaw lerp, and bounded dead reckoning |
 
 Full area index: [netcode-lite](netcode-lite/README.md)
+
+## Core gameplay systems
+
+Status effects, stackable inventory, hyperbolic damage/EHP, crafting DAGs, RLE replays and grid building.
+
+| Skill | What you get |
+|---|---|
+| [crafting-and-recipe-graph](gameplay-systems/crafting-and-recipe-graph/README.md) | Multi-ingredient recipes, max-craftable solver, raw breakdown, tech-tree DAG and cycle check |
+| [damage-formula-and-mitigation](gameplay-systems/damage-formula-and-mitigation/README.md) | Hyperbolic armor vs linear DR, flat/percent pen, elemental scaling, crit EV and shield overflow |
+| [grid-building-and-placement](gameplay-systems/grid-building-and-placement/README.md) | Rotated rectangular/L footprints, occupancy grid, adjacency bonuses and power-network BFS |
+| [inventory-and-equipment-slots](gameplay-systems/inventory-and-equipment-slots/README.md) | Stackable grid, weight caps, atomic 2H equip rollback, stat-delta preview and split/merge |
+| [replay-and-command-recording](gameplay-systems/replay-and-command-recording/README.md) | RLE input stream compression, periodic keyframe seeking and FNV-1a desync detection |
+| [status-effects-and-buff-stacking](gameplay-systems/status-effects-and-buff-stacking/README.md) | Buff/debuff stacking modes, ordered stat modifiers, dt-safe DoT ticks, immunity and cleanse |
+
+Full area index: [gameplay-systems](gameplay-systems/README.md)
