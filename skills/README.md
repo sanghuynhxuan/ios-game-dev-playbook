@@ -112,3 +112,22 @@ Rigid-body impulses, springs, 3D character movement, orbit cameras, picking, bal
 | [vehicle-arcade-physics](physics-camera-3d/vehicle-arcade-physics/README.md) | Arcade kart acceleration, speed-scaled steering, drift slip, boost charge and traction assist |
 
 Full area index: [physics-camera-3d](physics-camera-3d/README.md)
+
+## Input, UI and onboarding
+
+Touch controls, aim assist, adaptive layouts, UI stacks, FTUE flows, accessibility, localization and settings.
+
+| Skill | What you get |
+|---|---|
+| [accessibility-options](input-ui-onboarding/accessibility-options/README.md) | Reduce-motion scaling, AX3 text clamp, WCAG contrast and color-blindness palette simulation |
+| [aim-assist](input-ui-onboarding/aim-assist/README.md) | Reticle slowdown, active-input pull, bullet magnetism, range falloff and target hysteresis |
+| [haptic-and-sound-feedback-map](input-ui-onboarding/haptic-and-sound-feedback-map/README.md) | Semantic event to juice-tier audio/haptic/visual table with cooldowns and voice stealing |
+| [localization-plurals-and-layout](input-ui-onboarding/localization-plurals-and-layout/README.md) | CLDR plural rules (EN/FR/VI/RU/AR), placeholder safety validator and pseudo-loc overflow test |
+| [menu-navigation-state](input-ui-onboarding/menu-navigation-state/README.md) | Screen and modal stack with focus restoration, transition lock and deep-link routing |
+| [safe-area-and-adaptive-layout](input-ui-onboarding/safe-area-and-adaptive-layout/README.md) | Safe-area insets, anchored HUD, aspect-fit/fill, hybrid FOV and 44 pt hit-target checks |
+| [settings-persistence](input-ui-onboarding/settings-persistence/README.md) | Versioned JSON settings, v1 to v2 migration, range clamping, dirty flag and section reset |
+| [toast-and-popup-queue](input-ui-onboarding/toast-and-popup-queue/README.md) | Priority modal queue, HUD toast slots, dedup, cooldown, rate limit, combat gate and TTL |
+| [tutorial-and-ftue-flow](input-ui-onboarding/tutorial-and-ftue-flow/README.md) | Directed FTUE step graph, safe checkpoint resume, skip paths, stall hints and cycle check |
+| [virtual-joystick-and-gestures](input-ui-onboarding/virtual-joystick-and-gestures/README.md) | Floating/fixed thumbstick with radial dead zone, power curve and tap/hold/swipe recogniser |
+
+Full area index: [input-ui-onboarding](input-ui-onboarding/README.md)
