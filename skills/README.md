@@ -185,3 +185,16 @@ Stylized toon outlines, dissolve burn edges, water shading, decals, trails, CPU 
 | [water-surface](rendering-effects-2/water-surface/README.md) | Multi-wave Gerstner/sine normals, Beer-Lambert depth absorption, Schlick Fresnel and shore foam |
 
 Full area index: [rendering-effects-2](rendering-effects-2/README.md)
+
+## Netcode lite
+
+Lockstep determinism, client-side prediction, snapshot interpolation and GGPO-style rollback netcode.
+
+| Skill | What you get |
+|---|---|
+| [client-prediction-and-reconciliation](netcode-lite/client-prediction-and-reconciliation/README.md) | Client input ring, authoritative server rewind/replay and error smoothing under RTT and 15% loss |
+| [lockstep-determinism-checklist](netcode-lite/lockstep-determinism-checklist/README.md) | Fixed-point Q16.16 math, sorted entity iteration, input-delay queue and per-tick FNV-1a desync check |
+| [rollback-basics](netcode-lite/rollback-basics/README.md) | Circular state buffer, remote input prediction, misprediction rewind and input-delay tradeoff sweep |
+| [snapshot-interpolation](netcode-lite/snapshot-interpolation/README.md) | Timestamped snapshot buffer, cubic Hermite and shortest-arc yaw lerp, and bounded dead reckoning |
+
+Full area index: [netcode-lite](netcode-lite/README.md)
