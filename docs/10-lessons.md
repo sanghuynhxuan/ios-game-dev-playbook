@@ -2,14 +2,6 @@
 
 Short entries, each from a real project. "Measured" means a number from a tool, "guess" means an estimate.
 
-## Engines tried
-
-| Engine | Outcome |
-|---|---|
-| three.js + native wrapper | Passed review without a 4.2 rejection. 60 fps on a 2022 Pro phone (measured). Process kills by memory were the recurring pain. |
-| Swift + Metal, self-written | fps went from 30 to 55-58 on a 2022 Pro phone after fixing a PBR pass (measured). First art pass looked like cubes and had to be rebuilt. Our default for new games. |
-| SpriteKit, SceneKit, RealityKit, Unity, Godot | Not used. Every statement about them is a guess. |
-
 ## Gameplay and balance
 
 - A bot using one shared stand-off distance made short-range heroes time out every run. See [09](09-balance-and-performance.md).
@@ -40,12 +32,11 @@ See [04](04-visuals-lighting-effects.md), section 4.8 and 4.9, for the full list
 ## Store
 
 - The 4.3 spam rule applies per account: names, fonts, colors, icons that look alike across your own apps hurt every one of them.
-- Names built from popular fantasy words ("ember", "cinder") are heavily taken: 17 of 21 candidates collided in one check.
-- A banner is uploaded as its own asset type with strict dimensions (3840x1646 or 5244x2950 PNG, no alpha in our case) and becomes active immediately.
+- Names built from popular fantasy words are heavily taken: check every candidate in several stores before attaching art to it.
+- The header banner is uploaded as its own asset type with strict dimensions. Read the current spec.
 - A design tool that exports HTML artboards replaced our uploaded images with blob URLs. Rebuild the crisp version by swapping blobs for your originals and screenshotting at the right device scale factor.
 
 ## Workflow
 
-- Self-review everything. Do not send screenshots to people for approval halfway; send the finished build.
 - Put what you did not verify in the report.
 - Keep a TODO per game: list first, tick as you go, add what you find missing.

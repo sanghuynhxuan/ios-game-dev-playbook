@@ -21,7 +21,7 @@ xcodebuild -exportArchive -allowProvisioningUpdates \
   -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" ...
 ```
 
-Common failure: "no identity found" when an archive is signed with a development cert but a script forces a distribution keychain. Archive with `-allowProvisioningUpdates`. For new games, create provisioning profiles via the API first, or you get `NO_PROFILE`.
+Common failure: "no identity found" when an archive is signed with a development certificate but a script forces a distribution keychain. Archive with `-allowProvisioningUpdates`.
 
 ## 7.2 Store screenshots: the process
 
@@ -41,8 +41,6 @@ Rules:
 - Self-check before upload: put your first three images next to the first three of the top 5 competitors for your keyword. Yours should stand out and be understood fastest. Shrink to 400 px wide, look for 3 seconds, say what the game is. Everything shown must exist in the game.
 
 Landscape games: the first image must stand alone because search results show one landscape image only.
-
-![Header banner](../assets/img/banner-header.jpg)
 
 ## 7.3 Header banner
 

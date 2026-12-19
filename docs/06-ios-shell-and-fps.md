@@ -3,8 +3,7 @@
 ## 6.1 The shell
 
 - Full screen, status bar hidden, HUD placed by safe area so it clears the Dynamic Island and home indicator. Window background color equals the game's.
-- **Keep the screen awake while playing.** Set `UIApplication.shared.isIdleTimerDisabled = true` when entering gameplay and again every time the app returns to foreground. (Surprisingly many games forget this. In an internal audit of nine projects, none had it.)
-- iPhone only (`TARGETED_DEVICE_FAMILY = 1`) keeps your QA surface small. Smoke test on iPad compatibility mode once at the end: it opens, plays a level, no crash.
+- **Keep the screen awake while playing.** Set `UIApplication.shared.isIdleTimerDisabled = true` when entering gameplay and again every time the app returns to foreground. Many games forget this.
 - Ask for an App Store review only with `requestReview`, right after a moment of triumph (hard level cleared, boss down, new record), never on first launch, mid-match or next to a purchase screen, at most once per version. Never draw your own "do you like the game?" prompt first (Apple guideline 5.6.1).
 - Never ship debug screens or test flags.
 
@@ -42,7 +41,7 @@ Measure on a **real phone**, per tier: average fps, 95th percentile frame time, 
 
 ## 6.4 Memory and size
 
-- Compress large 3D textures to ASTC 4x4 (ImageIO on Apple platforms can encode it); avoid ASTC 8x8 on art with hard outlines. One game dropped texture RAM from 954 MB to 239 MB and model memory from 99 MB to 57 MB.
+- Compress large 3D textures to ASTC 4x4 (ImageIO on Apple platforms can encode it); avoid ASTC 8x8 on art with hard outlines.
 - Run mesh decimation on glTF files (for example `gltfpack`) to your triangle budget, then screenshot to verify.
 - Size textures to their on-screen size. Keep UI art as PNG in the asset catalog. Aim for an app thinning download under 200 MB.
 
@@ -54,7 +53,7 @@ A web game inside a native shell is possible, and one shipped fine (no 4.2 probl
 - Plugin registration trap: your scene delegate must create **your** view controller subclass, not the stock bridge controller, or custom plugins are silently not registered on device.
 - Hide the status bar through both Info.plist keys and by disabling the scroll view edge effects on newer iOS.
 - Persist saves to native preferences too: web local storage can be wiped.
-- **The silent killer:** the system kills the web content process when memory passes a threshold (about 1.7 GB on one mid-range phone) and the game seems to "return to the first screen". Measure the process footprint with Instruments (Activity Monitor template). Things that helped: dropping decoded CPU copies of images after upload to the GPU, shrinking model textures on phones, avoiding huge CSS shadows inside transformed layers.
+- **The silent killer:** the system kills the web content process when memory passes a threshold (the limit depends on the device) and the game seems to "return to the first screen". Measure the process footprint with Instruments (Activity Monitor template). Things that helped: dropping decoded CPU copies of images after upload to the GPU, shrinking model textures on phones, avoiding huge CSS shadows inside transformed layers.
 - Switch to native when, on the lowest tier, oldest device, heaviest scene, a 15-minute run shows any of: more than 25 percent of frames at 40 ms or worse; p99 above 66 ms; more than 10 ms per second of overshoot beyond 33.3 ms; repeated content process kills.
 
 ## 6.6 Native Swift + Metal traps
@@ -63,13 +62,7 @@ A web game inside a native shell is possible, and one shipped fine (no 4.2 probl
 - Use one consistent winding and outward normals for all hand-built meshes. Wrong facing shows as black faces or inverted shadows, only from some camera angles.
 - Test purchases with a StoreKit configuration file inside unit tests: buy, restore, refund. No sandbox account needed.
 - Never press buy or restore on a real phone. Use the simulator for that.
-- On simulators: only dismiss the "Sign in to Apple Account" dialog with Cancel.
 - Measure GPU with `commandBuffer.gpuStartTime/gpuEndTime` and a debug flag to turn passes off one by one. Compare at the same thermal state, because the state changes GPU clocks.
 - Translation traps with `String(localized:)`: ternaries nested in string interpolation and strings in tuples are not extracted, so they stay English. And translations that reorder arguments must use numbered placeholders (`%1$lld`, `%2$@`) or the app crashes at launch (`%@` reads an integer). The checker in [samples/locale-check](../samples/locale-check) compares by position.
-- Run a dev build with a large time-skip flag and screenshots can come out white: Debug builds are slow. Skip 30 seconds and wait 35.
-
-## 6.7 Device discipline
-
-If several people or agents share one machine: a lock tool so only one session owns a simulator at a time, with a lease that expires, plus a renew call inside any long capture loop (we lost a whole screenshot run when the lease expired and another session took the device). Never create or erase simulators from game sessions, and switch language via launch arguments rather than device settings.
 
 Back: [05. Audio and video](05-audio-video.md). Next: [07. App Store Connect and store art](07-asc-and-store-art.md)

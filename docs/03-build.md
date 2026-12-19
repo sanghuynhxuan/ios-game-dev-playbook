@@ -3,7 +3,7 @@
 ## 3.1 Day-one habits
 
 - **Versioned saves with migration** from the first commit. You will change the schema.
-- **Debug hooks in DEBUG builds only** (web: a global debug object; native: environment variables and launch arguments). Minimum set: jump to any level or zone, put the camera on any object, spawn one character alone (front, side, back), force win or lose, hold the loading screen. These make screenshot QA and art matching cheap. Example from one project: `CAM`, `SOLO`, `--biome-*`, `--hold-loading`.
+- **Debug hooks in DEBUG builds only** (web: a global debug object; native: environment variables and launch arguments). Minimum set: jump to any level or zone, put the camera on any object, spawn one character alone (front, side, back), force win or lose, hold the loading screen. These make screenshot QA and art matching cheap.
 - git from day one. `.gitignore` covers build folders, `node_modules`, archives, video files and test screenshots. Commit after every part.
 - Record every hard invariant (things that crash or break rendering if "fixed") as a list in the project's own notes file, and reread it before touching the renderer or audio.
 

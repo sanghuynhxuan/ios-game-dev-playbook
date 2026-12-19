@@ -8,7 +8,7 @@ Do this **last**, when features, 3D and art are finished. Balancing a game whose
 
 ## 9.2 The bot suite
 
-A bot is a rule-bound player that must succeed or fail in a **known** way. If a lazy bot wins, the game does not need the player. Targets (percentages are starting guesses, adjust with a written reason):
+A bot is a rule-bound player that must succeed or fail in a **known** way. If a lazy bot wins, the game does not need the player. Targets (the percentages are starting guesses: set your own and write down why):
 
 1. **Lazy bot** (does nothing, or only uses what is given): loses every level. 100 percent. Hard rule.
 2. **One-trick bot** (repeats the single strongest option): wins at most 1/3 of levels.
@@ -23,7 +23,7 @@ A tiny runnable version: [samples/balance-bots](../samples/balance-bots). Run it
 
 Real bugs these found:
 
-- Standing still and building nothing won 8 of 60 matches (measured), and the author noticed before the bot did. That is why "lazy bot must lose" exists: only a strong bot cannot tell you whether the game needs a player.
+- In one game, a hero that stood still and built nothing still won 8 of 60 matches (measured). That is why "lazy bot must lose" exists: only a strong bot cannot tell you whether the game needs a player.
 - A bot sat 25 minutes on a relic-choice screen while the test still reported PASS. Hence "bots pass every gate" and "unfinished match fails".
 - A shared bot stood at a fixed 13 m from targets, so a short-range flamethrower hero (7 m) never got in range, every run timed out, and all win rates for that hero were wrong. Take the bot's distance from the equipped weapon's range, and when one hero or weapon has an odd timeout rate, plot the bot's position per minute before touching balance.
 

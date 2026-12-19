@@ -26,7 +26,7 @@ All four pass: GO, start immediately. Write three reasons why a competitor's pla
 
 - Build the core loop by the fastest route (web, simulator, or even a headless sim in tests). Block shapes are allowed here and only here.
 - A bot plays for many minutes with zero errors, and you record the numbers.
-- Native tip: **separate simulation from drawing** from the first day so the simulation runs without graphics in unit tests. One project ran 150 full matches in 230 seconds that way.
+- Native tip: **separate simulation from drawing** from the first day so the simulation runs without graphics in unit tests.
 - Auto-play ("AI plays for me") is for the website showcase and for bots. It is not a default mode and must not grant full rewards.
 - Play your own prototype and record a video or image sequence to judge pacing. Do not wait for someone else.
 - For big rule or economy decisions, ask several independent models the same question separately, collect an agree/differ table, and save it under `docs/council/`.

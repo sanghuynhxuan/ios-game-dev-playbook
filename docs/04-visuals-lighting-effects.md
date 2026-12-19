@@ -31,11 +31,11 @@ Before drawing a single concept, create `ASSETS.json`: every character, enemy an
 ## 4.4 Getting 3D models from concept art
 
 - **Sheet of 16.** Draw a 4x4 grid in one image (4096 px, 1024 per cell): small and medium props take one cell, big props or props with small details (screens, text, flowers) take 2x2. Cut them out by alpha, repack onto a clean sheet from a layout file, run **one** image-to-3D call, then split the result.
-- Measured lesson: a 45-item sheet gave each item about 610 px of texture and looked mushy at game camera. 16 per sheet matched the 1024 px texture the game actually uses. 64 per sheet gave about 3,000 triangles per monster and ruined faces.
+- Lesson: the more items on one sheet, the less texture and geometry each one gets. Very large sheets (dozens of items) looked mushy at game camera distance; 16 per sheet matched the 1024 px texture the game actually used. Test your own tool before committing.
 - **Split by connected mesh, not by grid position.** The generator rearranges the scene. Match each piece back to its source cell by color histogram against the cropped reference, and look at every model.
 - Never put several characters in one multi-view request: they merge and duplicate limbs. One subject per multi-view call.
 - Characters and bosses get their own multi-view generation (front, left, back, right on plain background). The back view often swaps which hand holds what, so say "seen from behind, their right hand is on the right of the image".
-- Always limit the face count. An unlimited request returned 1.5 million triangles (47 MB). Budget by what is on screen at once: swarm enemies about 6,000, elite 10,000, hero and boss 30,000 was one working split.
+- Always limit the face count. An unlimited request can return over a million triangles (tens of MB). Budget by what is on screen at once: one working split was swarm enemies around 6,000, elites 10,000, hero and boss 30,000 (guess, tune on device).
 - **Check the normals.** Some generated splits have no NORMAL attribute. A custom loader that defaults it to zero draws a black blob. Add normals in your prep step.
 - Mesh facing is not standard across tools (+X for one, -Z for another). Rotate to your convention in prep, plant the feet at y = 0.
 - Metallic: some generators export `metallicFactor = 1`, so everything looks like chrome under lights. View the model unlit next to the concept first. If the texture already matches, only set metallic to 0. Do not histogram-match a texture that already matches (it tinted orange stripes pink).
@@ -101,7 +101,7 @@ These are all things measured in real builds:
 
 **Do not play GIFs in the game.** One generator output a 9-frame GIF: fine as motion concept, but in-game it was stiff, identical every time and heavy (about 60 KB per effect at 320 px).
 
-**Resolution and quality tiers.** Lower tier reduces particle count, not layers. If GPU time is dominated by shadows and meshes, lowering resolution does not help and only blurs: one build stuck at 9.6 fps at 0.5 scale on a mid phone. Test heavy tiers for at least a minute: one tier ran 24 fps for 10 seconds and then fell to 9 with thermal state still nominal.
+**Resolution and quality tiers.** Lower tier reduces particle count, not layers. If GPU time is dominated by shadows and meshes, lowering resolution does not help and only blurs. Test heavy tiers for at least a minute: some start fast and fall off a cliff after the first seconds.
 
 **Juice tiers.** Decide how big a moment is, then fire one bundle from one `feedback(tier, position)` call so the whole game stays proportional. Starting numbers (guesses, tune by play):
 

@@ -10,7 +10,7 @@ It is written from games that actually went to the App Store, with measured numb
 
 | | |
 |---|---|
-| ![](assets/img/racing-2.jpg) | ![](assets/img/store-slide-3.jpg) |
+| ![](assets/img/racing-2.jpg) | ![](assets/img/garage.jpg) |
 
 ## The phases
 
